@@ -1,0 +1,33 @@
+[package]
+name = "plate-arranger"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A fast, native app for arranging 3D-print build plates (3MF and STL)"
+license = "MIT"
+repository = "https://github.com/Dr-Yenot/plate-arranger"
+readme = "README.md"
+publish = false
+
+[[bin]]
+name = "PlateArranger"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = "1.25.2"
+chull = "0.2.4"
+eframe = { version = "0.38.1", default-features = false, features = ["wgpu", "x11", "default_fonts"] }
+glam = "0.34.4"
+memchr = "2.8.4"
+meshopt = "0.7.0"
+rayon = "1.12.0"
+rfd = "0.18.0"
+zip = "9.10.1"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
