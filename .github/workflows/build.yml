@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # Build the C runtime in, so nothing else has to be installed.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup update stable --no-self-update
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - shell: bash
+        run: mkdir out && cp target/release/PlateArranger.exe LICENSE THIRD-PARTY-LICENSES.txt out/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PlateArranger
+          path: out
+          if-no-files-found: error
